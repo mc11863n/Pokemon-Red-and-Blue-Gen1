@@ -1,13 +1,12 @@
 import java.util.ArrayList;
 import java.util.Random;
-
 // stores all pokemon
-
 class Pokedex {
-    ArrayList<Pokemon> pokedex;
+    static ArrayList<Pokemon> pokedex;
 
     public Pokedex() {
         pokedex = new ArrayList<>();
+
     }
 
     public void addPokemon(String name) {
@@ -22,6 +21,10 @@ class Pokedex {
         return pokedex;
     }
 
+    public static Pokemon getPokemon(int x){
+        return pokedex.get(x);
+    }
+
     public String toString() {
         StringBuilder build = new StringBuilder();
 
@@ -31,5 +34,10 @@ class Pokedex {
         }
 
         return build.toString();
+    }
+
+    public static Pokemon getRandomPokemon() {
+        Random rand = new Random();
+        return getPokemon(rand.nextInt(pokedex.size()));
     }
 }

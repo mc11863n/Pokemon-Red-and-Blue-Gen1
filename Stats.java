@@ -1,10 +1,15 @@
 import java.util.Random;
-import java.util.Random;
 
 
 class Stats {
     Random rand = new Random();
     int baseLevel, health, attack;
+
+    public Stats(int baseLevel, int health, int attack) {
+        this.baseLevel = baseLevel;
+        this.health = health;
+        this.attack = attack;
+    }
 
     public Stats(int base) {
         baseLevel = base;
