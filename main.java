@@ -1,5 +1,10 @@
 
-
+/*TODO:
+- Evolutions (Only 2 stages), evolve at level 15 to next stage
+- Fighting
+- Game Loop
+- Fleeing (Make it close program((Maybe make it save to file?))
+- Catching */
 
 public class main {
     public static void main(String[] args) {

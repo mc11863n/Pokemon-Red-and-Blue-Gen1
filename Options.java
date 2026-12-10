@@ -51,6 +51,7 @@ public class Options {
     }
 
     private static void attack(Pokemon playerPokemon, Pokemon enemy) {
+        // TODO: please fix this and above
         Store.getFirstPokemon();
         int damage = playerPokemon.getAttack();
         int dealt = enemy.getHealth().subtract(damage);
