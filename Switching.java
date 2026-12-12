@@ -2,7 +2,7 @@ import java.util.Random;
 import java.util.Scanner;
 public class Switching {
 
-    public void switchPokemon(){
+    public static void switchPokemon(){
         Scanner in = new Scanner(System.in);
         Pokemon temp = null; 
         while(true){

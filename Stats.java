@@ -1,18 +1,18 @@
 import java.util.Random;
 
-
-class Stats {
-    Random rand = new Random();
+class Stats{
+    static Random rand = new Random();
     int baseLevel, health, attack;
+    boolean canEvolve;
 
-    public Stats(int baseLevel, int health, int attack) {
+    public Stats(int baseLevel, boolean canEvolve) {
         this.baseLevel = baseLevel;
-        this.health = health;
-        this.attack = attack;
+        this.canEvolve = canEvolve;
+        generateStats(baseLevel);
+        currentHP = health;
     }
 
-    public Stats(int base) {
-        baseLevel = base;
+    public void generateStats(int baseLevel) {
         if(baseLevel <= 5){
             health = rand.nextInt(15, 30+1);
             attack = rand.nextInt(5, 10+1);
@@ -28,6 +28,22 @@ class Stats {
         }
     }
 
+    public static int generateLevel(int index) {
+        Random rand = new Random();
+
+        if (index <= 11) {
+            return rand.nextInt(1, 6);  // Levels 1-5
+        } 
+        else if (index <= 23) {
+            return rand.nextInt(6, 11); // Levels 6-10
+        } 
+        else {
+            return rand.nextInt(11, 16); // Levels 11-15
+        }
+    }
+
+    
+
     public int getHealth(){
         return health;
     }
@@ -38,5 +54,27 @@ class Stats {
 
     public int getAttack(){
         return attack;
+    }
+
+    public boolean getCanEvolve(){
+        return canEvolve;
+    }
+
+    // for fighting, we need to keep track of the current HP of the Pokemon
+    private int currentHP = health;
+    public boolean isFainted() {
+        return currentHP == 0;
+    }
+
+    // shows current HP (mid-battle)
+    public int getCurrentHP() 
+    {
+        return currentHP;
+    }
+
+    @Override
+    public String toString() {
+        return "Stats [baseLevel = " + baseLevel + ", health = " + health
+                + ", attack = " + attack + ", canEvolve = " + canEvolve + "]";
     }
 }

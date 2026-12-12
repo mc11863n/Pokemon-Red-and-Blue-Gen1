@@ -5,64 +5,127 @@
 - Game Loop
 - Fleeing (Make it close program((Maybe make it save to file?))
 - Catching */
-
+import java.util.Random;
 public class main {
+    static Random rand = new Random();
     public static void main(String[] args) {
-        pickStarter test = new pickStarter(null);
-        Store test2 = new Store();
-        Switching test3 = new Switching();
         generatePokemon();
-        //adds all the pokemon with randomized stats
+        pickStarter chooseStarter = new pickStarter(null);
+        Pokemon starterPokemon = chooseStarter.getStarterPokemon();
+
+        Options.Option();
+      
+
+        // System.out.println(starterPokemon.getStats());
+    
+      
+        
+        // //adds all the pokemon with randomized stats
 
 
-        // System.out.println(pokedex.getRandomPokemon());
-        System.out.println(test2.getStores());
-        test2.addPokemon(Pokedex.getRandomPokemon());
-        test2.addPokemon(Pokedex.getRandomPokemon());
-        test2.addPokemon(Pokedex.getRandomPokemon());
-        test2.addPokemon(Pokedex.getRandomPokemon());
+        // System.out.println(test2.getStores());
+        
+       
+
+      
+
+    //    for(int i = 0; i < 5; i++){
+    //         Pokemon wild = Pokedex.generateWildEncounter();
+    //         int index = Pokedex.getPokedex().indexOf(wild);
+    //         int level = Stats.generateLevel(index);
+    //         Stats newStats = new Stats(level, true);
+    //         Store.addPokemon(wild);
+    //          System.out.println(wild.getStats());
+    //     }
+
+       
+
+    //     Switching.switchPokemon();
+    //     System.out.println(Store.getStores());
+       
        
 
 
-        test3.switchPokemon();
+        // test3.switchPokemon();
 
-        System.out.println(test2.getStores());
+        // System.out.println(Store.getStores());
 
         // System.out.println(pokedex);
     }
 
+
     public static void generatePokemon(){
+        // int levelOne = rand.nextInt(0,6);
+
+        // Pokemon Caterpie = new Pokemon("Caterpie", Stats.generateStats());
+        
         Pokedex pokedex = new Pokedex();
-        pokedex.addPokemon("Bulbasaur");
-        pokedex.addPokemon("Ivysaur");
-        pokedex.addPokemon("Venusaur");
-        pokedex.addPokemon("Charmander");
-        pokedex.addPokemon("Charmeleon");
-        pokedex.addPokemon("Charizard");
-        pokedex.addPokemon("Squirtle");
-        pokedex.addPokemon("Wartortle");
-        pokedex.addPokemon("Blastoise");
-        pokedex.addPokemon("Caterpie");
-        pokedex.addPokemon("Metapod");
-        pokedex.addPokemon("Butterfree");
-        pokedex.addPokemon("Weedle");
-        pokedex.addPokemon("Kakuna");
-        pokedex.addPokemon("Beedrill");
-        pokedex.addPokemon("Pidgey");
-        pokedex.addPokemon("Pidgeotto");
-        pokedex.addPokemon("Pidgeot");
-        pokedex.addPokemon("Rattata");
-        pokedex.addPokemon("Raticate");
-        pokedex.addPokemon("Spearow");
-        pokedex.addPokemon("Fearow");
-        pokedex.addPokemon("Ekans");
-        pokedex.addPokemon("Arbok");
-        pokedex.addPokemon("Pikachu");
-        pokedex.addPokemon("Raichu");
-        pokedex.addPokemon("Sandshrew");
-        pokedex.addPokemon("Sandslash");
-        pokedex.addPokemon("Nidoran Female");
-        pokedex.addPokemon("Nidorina");
-        pokedex.addPokemon("Nidoqueen");
+        // First-stage Pokemon (Levels 1-5)
+        pokedex.addPokemon(new Pokemon("Bulbasaur",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Charmander",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Squirtle",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Caterpie",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Weedle",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Pidgey",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Rattata",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Spearow",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Ekans",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Pikachu",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Sandshrew",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Nidoran♀",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+
+        // Second-stage Pokemon (Levels 6-10)
+        pokedex.addPokemon(new Pokemon("Ivysaur",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Charmeleon",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Wartortle",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Metapod",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Kakuna",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Pidgeotto",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Raticate",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Fearow",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Arbok",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Raichu",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Sandslash",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Nidorina",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+
+        // Third-stage Pokemon (Levels 11-15)
+        pokedex.addPokemon(new Pokemon("Venusaur",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Charizard",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Blastoise",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Butterfree",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Beedrill",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Pidgeot",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
+        pokedex.addPokemon(new Pokemon("Nidoqueen",
+            new Stats(Stats.generateLevel(pokedex.getPokedex().size()), true)));
     }
 }

@@ -1,14 +1,15 @@
 import java.util.Scanner;
 
 public class Options {
-    public static void main(String[] args) {
+
+    public static void Option(){
+
         Scanner sc = new Scanner(System.in);
         
-        System.out.println("Do you want to: ");
-        System.out.println("Fight (1)");
-        System.out.println("Switch Pokemon (2)");
-        System.out.println("See Stats (3)");
-        System.out.println("Flee (4)");
+        System.out.println("1. Fight");
+        System.out.println("2. Switch Pokemon");
+        System.out.println("3. See Stats");
+        System.out.print("4. Flee  ");
 
         if(!sc.hasNextInt()) {
             System.out.println("Please pick 1-4");
@@ -19,57 +20,65 @@ public class Options {
         sc.nextLine();
 
         switch(choice) {
+            // case 1:
+            //     attack();
+            //     break;
+
             case 1:
-                fight();
-
-            case 2:
                 switchPokemon();
-
-            case 3:
-                seeStats(null);
-
-            case 4:
-                flee();
+                break;
         }
+            // case 3:
+            //     seeStats();
+            //     break;
 
+            // case 4:
+            //     flee();
+            //     break;
     }
-    
-    //this class should let the player pick between 
-    // - Fighting (subtracting your current pokemon's attack from the opposing pokemon's health)
-    // - Switching (Switching to a new pokemon)
-    // - See Stats (view current pokemon's stats)
-    // - Flee (end game maybe save current data to a file)
 
-    public static int fight() { // do later
-        // our current pokemon attacks the enemy pokemon
-        // TODO: implement attack method
-        if (enemy.getHealth().isFainted()) return;
 
-        // enemy's turn to attack our current pokemon
-        // attack method here
         
-    }
+        
+        //this class should let the player pick between 
+        // - Fighting (subtracting your current pokemon's attack from the opposing pokemon's health)
+        // - Switching (Switching to a new pokemon)
+        // - See Stats (view current pokemon's stats)
+        // - Flee (end game maybe save current data to a file)
 
-    private static void attack(Pokemon playerPokemon, Pokemon enemy) {
-        // TODO: please fix this and above
-        Store.getFirstPokemon();
-        int damage = playerPokemon.getAttack();
-        int dealt = enemy.getHealth().subtract(damage);
-    }
+        // public static int fight() { // do after attack method is finished
+            // // our current pokemon attacks the enemy pokemon
+            // attack(playerPokemon, enemy);
+            // if (enemy.getStats().getHealth().isFainted()) return;
+
+            // // enemy's turn to attack our current pokemon
+            // attack(enemy, playerPokemon);
+        
+    
+
+    //private static void attack(Pokemon playerPokemon, Pokemon enemy) {
+        // Store.getFirstPokemon();
+        // int damage = playerPokemon.getStats().getAttack();
+        // int dealt = enemy.getStats().getHealth().takeDamage(damage);
+
+        // System.out.println(playerPokemon.getName() + " dealt " + dealt + " damage to " + enemy.getName() + "!");
+
+        // if (enemy.getStats().getHealth().isFainted()) {
+        //     System.out.println(enemy.getName() + " has fainted!");
+        // }
+    //}
 
     public static void switchPokemon() {
-        Switching.main(new String[]{});
+        Switching.switchPokemon();
         //TODO: implement switching logic, enemy attacks after switching
     }
-
-    public static void seeStats(Stats stats) {
-        //Stats stats = new Stats();
-        System.out.println("Level: " + stats.getBaseLevel());
-        System.out.println("Health: " + stats.getHealth());
-        System.out.println("Attack: " + stats.getAttack());
-    }
-
-    public static void flee() {
-        
-    }
 }
+
+    // public static void seeStats() {
+    //     //Stats stats = new Stats();
+        
+    // }
+
+    // public static void flee() {
+        
+    // }

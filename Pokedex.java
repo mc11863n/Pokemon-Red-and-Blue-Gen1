@@ -9,20 +9,16 @@ class Pokedex {
 
     }
 
-    public void addPokemon(String name) {
-        Random rand = new Random();
-        int level = rand.nextInt(20) + 1;
-
-        Pokemon pokemon = new Pokemon(name, level);
+    public static void addPokemon(Pokemon pokemon) {
         pokedex.add(pokemon);
     }
 
-    public ArrayList<Pokemon> getPokedex() {
+    public static ArrayList<Pokemon> getPokedex() {
         return pokedex;
     }
 
-    public static Pokemon getPokemon(int x){
-        return pokedex.get(x);
+    public static Pokemon getPokemon(int i){
+        return pokedex.get(i);
     }
 
     public String toString() {
@@ -36,8 +32,11 @@ class Pokedex {
         return build.toString();
     }
 
-    public static Pokemon getRandomPokemon() {
+    public static Pokemon generateWildEncounter() {
         Random rand = new Random();
-        return getPokemon(rand.nextInt(pokedex.size()));
+        // int stage = 0;
+        Pokemon wildEncounter = getPokemon(rand.nextInt(pokedex.size()));
+        System.out.println("A wild " + wildEncounter + " appeared!");
+        return wildEncounter;
     }
 }

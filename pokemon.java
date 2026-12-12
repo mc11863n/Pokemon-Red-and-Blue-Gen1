@@ -1,13 +1,19 @@
-import java.util.ArrayList;
-import java.util.Random;
 //general class for 1 pokemon
-public class Pokemon{
-   String name;
-   Stats stats; 
+public class Pokemon {
+    String name;
+     Stats stats; 
 
-   public Pokemon(String name, int baseLevel){
+   public Pokemon(String name, Stats stats){
         this.name = name;
-        stats = new Stats(baseLevel);
+        this.stats = stats;
+   }
+
+   public String getName(){
+        return name;
+   }
+
+   public Stats getStats(){
+        return stats;
    }
 
    public String toString(){
