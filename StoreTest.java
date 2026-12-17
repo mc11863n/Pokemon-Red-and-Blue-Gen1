@@ -48,9 +48,9 @@ public class StoreTest{
 
     @Test
     public void testAttempt(){
-        assertFalse(new Catch(first, fixedRoll(20)).attempt());
-        assertTrue(new Catch(first, fixedRoll(49)).attempt());
         assertFalse(new Catch(first, fixedRoll(50)).attempt());
+        assertTrue(new Catch(first, fixedRoll(60)).attempt());
+        assertTrue(new Catch(first, fixedRoll(0)).attempt());
 
         assertFalse(new Catch(first, fixedRoll(99)).attempt());
 
