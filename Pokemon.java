@@ -1,7 +1,7 @@
 //general class for 1 pokemon
 public class Pokemon {
      String name;
-     Stats stats; 
+     Stats stats;
      
      public Pokemon(String name, Stats stats){
           this.name = name;
