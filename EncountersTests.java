@@ -43,7 +43,7 @@ public class EncountersTests {
         assertTrue(encounters.forward(false));
 
         EncounterNode loseNode = encounters.getCurrentNode();
-        assertNotSame(lose1, loseNode);
+        assertSame(lose1, loseNode);
 
         assertTrue(encounters.isFinished());
         assertFalse(encounters.forward(false));
